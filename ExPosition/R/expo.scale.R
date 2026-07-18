@@ -32,11 +32,12 @@ expo.scale <- function(DATA,center=TRUE,scale=TRUE){
 	if(is.character(scale)){
 		if(tolower(scale)=="ss1"){ ##if you want to get SS1
 			if(is.logical(center) && center){
-				center <- apply(DATA, 2, mean, na.rm = TRUE)
+				center <- TRUE #apply(DATA, 2, mean, na.rm = TRUE)
+				scale <- apply(DATA, 2, sd, na.rm = TRUE)*(sqrt(DATA_dims[1]-1))
 			}else if(is.logical(center) && !center){
-				center <- rep(0,DATA_dims[2])
+				center <- FALSE #rep(0,DATA_dims[2])
+				scale <- apply(DATA, 2, function(x) sqrt(sum(x^2, na.rm = TRUE)))
 			}##else, you are on your own. I perform rudimentary checks later for lengths and whatnot.
-			scale <- apply(DATA, 2, sd, na.rm = TRUE)*(sqrt(DATA_dims[1]-1))
 		}
 		else if(tolower(scale)=="sd"){ ##if you want to get sd-norm; no center.
 			center <- rep(0,DATA_dims[2])
